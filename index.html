@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bonda × El Corral — Presentación</title>
+<meta name="description" content="Presentación Bonda para alianza con El Corral.">
+<style>
+  :root{
+    --bonda-primary:#824AED;         /* RGB 130, 74, 237 */
+    --bonda-secondary:#BA93FE;       /* RGB 186, 147, 254 */
+    --ink:#1b1b1f; --ink-dim:#4b4b57;
+    --surface:#ffffff; --bg:#f6f7fb;
+    --radius:18px; --shadow:0 12px 30px rgba(0,0,0,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;scroll-behavior:smooth}
+  body{
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    color:var(--ink); background:var(--bg);
+    overflow-y: scroll; scroll-snap-type: y mandatory; /* scroll por pantalla */
+  }
+
+  /* NAV */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.86);backdrop-filter:blur(6px);border-bottom:1px solid rgba(130,74,237,.18)}
+  .nav-inner{max-width:1100px;margin:auto;padding:10px 16px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .nav a{text-decoration:none;font-weight:600;color:var(--ink);padding:8px 12px;border-radius:10px}
+  .nav a:hover{background:var(--bonda-secondary);color:#fff}
+
+  /* SECCIONES */
+  section{height:100vh;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;padding:90px 20px 40px}
+  .container{max-width:1100px;margin:auto;width:100%}
+  h1,h2{margin-bottom:16px} p{margin-bottom:12px}
+
+  /* HERO */
+  .hero{
+    background:
+      radial-gradient(1000px 400px at 50% -10%, var(--bonda-secondary), transparent 60%),
+      radial-gradient(1000px 400px at 50% 110%, var(--bonda-primary), transparent 60%),
+      var(--bonda-primary);
+    color:#fff; text-align:center;
+  }
+  .logos{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+  .logo{background:#fff;padding:10px 14px;border-radius:14px;box-shadow:var(--shadow)}
+  .logo img{height:56px;display:block}
+  .btn{display:inline-block;margin-top:16px;text-decoration:none;font-weight:700;background:#fff;color:var(--bonda-primary);padding:10px 18px;border-radius:12px;box-shadow:var(--shadow)}
+  .btn:hover{transform:translateY(-1px)}
+
+  /* GRIDS / CARDS */
+  .grid{display:grid;gap:20px}
+  @media(min-width:860px){.grid.cols-3{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:860px){.grid.cols-2{grid-template-columns:repeat(2,1fr)}}
+  .card{background:var(--surface);color:var(--ink);padding:20px;border-radius:var(--radius);box-shadow:var(--shadow)}
+  .card h3{color:var(--bonda-primary);margin-bottom:8px}
+  ul.clean{list-style:none;padding-left:0;display:flex;flex-direction:column;gap:8px}
+  .item{display:flex;gap:10px;align-items:flex-start}
+  .dot{width:10px;height:10px;margin-top:6px;border-radius:999px;background:var(--bonda-secondary)}
+  .pill{display:inline-block;font-weight:700;background:rgba(186,147,254,.22);color:#2d1b62;padding:6px 10px;border-radius:999px;margin-bottom:6px}
+
+  /* Fondos alternos */
+  .sec-soft{background:linear-gradient(180deg, rgba(186,147,254,.18), rgba(255,255,255,0) 40%)}
+  .sec-strong{background:linear-gradient(180deg, rgba(130,74,237,.12), rgba(255,255,255,0) 40%)}
+  .invert{background:var(--bonda-secondary);color:#fff}
+  .invert .card{background:rgba(255,255,255,.95)}
+
+  /* Animaciones */
+  .reveal{opacity:0;transform:translateY(16px) scale(.98);filter:blur(2px);transition:opacity .6s ease,transform .6s ease,filter .6s ease}
+  .reveal.show{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+  .stagger>*{opacity:0;transform:translateY(14px);transition:.6s ease}
+  .stagger.show>*{opacity:1;transform:none}
+  .stagger.show>*:nth-child(1){transition-delay:.06s}
+  .stagger.show>*:nth-child(2){transition-delay:.12s}
+  .stagger.show>*:nth-child(3){transition-delay:.18s}
+  .stagger.show>*:nth-child(4){transition-delay:.24s}
+  .stagger.show>*:nth-child(5){transition-delay:.30s}
+
+  /* Barra lateral numérica */
+  .side-progress{position:fixed;left:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:90}
+  .side-progress a{width:28px;height:28px;border-radius:999px;background:rgba(130,74,237,.25);border:2px solid rgba(130,74,237,.45);color:#1f1640;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px;text-decoration:none;transition:.25s}
+  .side-progress a:hover{transform:scale(1.1);background:rgba(130,74,237,.4)}
+  .side-progress a.active{background:var(--bonda-primary);border-color:var(--bonda-secondary);color:#fff;box-shadow:0 0 0 4px rgba(186,147,254,.25)}
+  @media(max-width:900px){.side-progress{display:none}}
+
+  /* Tabla estilo Excel dentro de card (Activación) */
+  .table-card{background:#fff;border:1px solid rgba(130,74,237,.25);border-radius:16px;box-shadow:var(--shadow);overflow:hidden color:var(--ink);}
+  .table{width:100%;border-collapse:separate;border-spacing:0}
+  .table thead th{background:rgba(130,74,237,.12);color:#2d1b62;text-align:left;padding:12px 14px;font-weight:800}
+  .table tbody td{padding:12px 14px;border-top:1px solid rgba(130,74,237,.18);vertical-align:top}
+  .table tbody tr:hover{background:rgba(186,147,254,.08)}
+
+  /* Fix visibilidad de texto en tabla (sección Activación) */
+  .table-card { background:#fff; color:var(--ink); }
+  .table thead th { color:#2d1b62 !important; background:rgba(130,74,237,.12); }
+  .table tbody td { color:var(--ink) !important; background:#fff; }
+  .table tbody tr:hover { background:rgba(186,147,254,.08); }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#inicio">Inicio</a>
+    <a href="#pros">Prospección</a>
+    <a href="#bene">Beneficio</a>
+    <a href="#prop">Propuesta</a>
+    <a href="#act">Activación</a>
+    <a href="#seg">Seguimiento</a>
+  </div>
+</nav>
+
+<!-- Barra lateral -->
+<div class="side-progress" aria-label="Progreso">
+  <a href="#inicio" id="dot-inicio">1</a>
+  <a href="#pros"   id="dot-pros">2</a>
+  <a href="#bene"   id="dot-bene">3</a>
+  <a href="#prop"   id="dot-prop">4</a>
+  <a href="#act"    id="dot-act">5</a>
+  <a href="#seg"    id="dot-seg">6</a>
+</div>
+
+<!-- 1. INICIO -->
+<section id="inicio" class="hero">
+  <div class="container">
+    <h1 class="reveal">Bonda + Hamburguesas El Corral</h1>
+    <p class="reveal" style="color:#ffffffe6">Daniel Alvarez Carreño - Líder de alianzas Colombia</p>
+    <div class="logos stagger">
+      <div class="logo"><img src="img/bonda.png" alt="Bonda"></div>
+      <div class="logo"><img src="img/elcorral.png" alt="El Corral"></div>
+    </div>
+    <a href="#pros" class="btn reveal">Ver más ↓</a>
+  </div>
+</section>
+
+<!-- 2. PROSPECCIÓN Y CONTACTOS -->
+<section id="pros" class="sec-soft">
+  <div class="container">
+    <h2 class="reveal">Prospección y Contactos</h2>
+    <p class="reveal" style="max-width:860px;font-weight:700">Herramientas a implementar</p>
+
+    <div class="grid cols-3 stagger" style="margin-top:14px">
+      <!-- Orden: Apollo → Sales Navigator → LinkedHelper -->
+      <div class="card">
+        <h3>Apollo</h3>
+        <ul class="clean">
+          <li class="item"><span class="dot"></span><span>Adquisición de contactos corporativos con búsqueda filtrada por industria y cargo.</span></li>
+          <li class="item"><span class="dot"></span><span>Descarga de bases segmentadas: nombre, cargo, país, correo, teléfono, ciudad, empresa y sector.</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Sales Navigator</h3>
+        <ul class="clean">
+          <li class="item"><span class="dot"></span><span>Permite obtener información de contacto y conectar rápidamente con leads.</span></li>
+          <li class="item"><span class="dot"></span><span><strong>Alcance:</strong> 50 contactos InMail mensuales.</span></li>
+          <li class="item"><span class="dot"></span><span>Mensajes directos <strong>ilimitados</strong>.</span></li>
+          <li class="item"><span class="dot"></span><span>Emails, teléfonos corporativos y perfil de LinkedIn.</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>LinkedHelper</h3>
+        <ul class="clean">
+          <li class="item"><span class="dot"></span><span>Automatiza la búsqueda, agrega y envía mensajes a contactos de LinkedIn.</span></li>
+          <li class="item"><span class="dot"></span><span><strong>Secuencias:</strong> Seguir, Agregar, Primer contacto, Segundo contacto, Seguimientos.</span></li>
+          <li class="item"><span class="dot"></span><span>Canal más personal y menos saturado que el email masivo.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. BENEFICIO CONCRETO -->
+<section id="bene" class="invert">
+  <div class="container">
+    <h2 class="reveal">Beneficio concreto para el usuario final</h2>
+
+    <div class="grid cols-2 stagger">
+      <div class="card">
+        <span class="pill">🏷️ 20% Descuento</span>
+        <p>Lunes a jueves (3:00 p.m. – 6:00 p.m.) en todas las compras en El Corral.</p>
+      </div>
+      <div class="card">
+        <span class="pill">🏷️ 10% Descuento</span>
+        <p>En todas las compras en El Corral.</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <span class="pill">Acceso sencillo</span>
+      <p style="margin-top:6px">
+        Mediante código o QR en la plataforma Bonda, validado en cualquier punto de venta físico de El Corral a nivel nacional.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. PROPUESTA DE VALOR -->
+<section id="prop" class="sec-strong">
+  <div class="container">
+    <h2 class="reveal">Propuesta de valor</h2>
+
+    <div class="grid cols-3 stagger">
+      <div class="card">
+        <h3>1) Crecimiento Comercial</h3>
+        <ul class="clean">
+          <li class="item"><span class="dot"></span><span>Nuevo canal de ventas con clientes de alto consumo y recurrencia.</span></li>
+          <li class="item"><span class="dot"></span><span>Incremento de ventas en <em>horas valle</em>, optimizando ocupación y flujo.</span></li>
+          <li class="item"><span class="dot"></span><span>Fortalecimiento de ventas demográfico.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>2) Posicionamiento y Expansión</h3>
+        <ul class="clean">
+          <li class="item"><span class="dot"></span><span>Impulso de nuevos productos con audiencia receptiva y de alto potencial.</span></li>
+          <li class="item"><span class="dot"></span><span>Posicionamiento como aliado gastronómico en empresas líderes.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>3) Inteligencia Comercial</h3>
+        <ul class="clean">
+          <li class="item"><span class="dot"></span><span>Datos e insights mensuales: redenciones, recompra, segmentación por ubicación y hábitos de consumo.</span></li>
+          <li class="item"><span class="dot"></span><span>Base de datos calificada para campañas de marketing y fidelización.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:16px">
+      <h3 style="margin:0 0 8px">Visibilidad y activaciones que Bonda aporta</h3>
+      <ul class="clean">
+        <li class="item"><span class="dot"></span><span>Presencia destacada en plataforma Bonda (banner principal, push notifications, newsletter).</span></li>
+        <li class="item"><span class="dot"></span><span>Campañas de mailing segmentadas a empresas con cobertura nacional.</span></li>
+        <li class="item"><span class="dot"></span><span>Publicaciones en redes sociales con alcance a miles de usuarios corporativos.</span></li>
+        <li class="item"><span class="dot"></span><span>Posibilidad de activaciones presenciales en empresas y eventos.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5. ACTIVACIÓN Y SOSTENIBILIDAD -->
+<section id="act" class="invert">
+  <div class="container">
+    <h2 class="reveal">Activación y sostenibilidad</h2>
+
+    <!-- Lista fiel al slide (sin punto en el primer ítem) -->
+    <div class="card reveal">
+      <ul class="clean">
+        <li class="item"><span></span><span><strong>Acciones para evitar beneficio pasivo</strong></span></li>
+        <li class="item"><span class="dot"></span><span><strong>Comunicación recurrente</strong> cada 1–2 Meses después de Febrero.</span></li>
+        <li class="item"><span class="dot"></span><span>Activaciones presenciales y digitales.</span></li>
+        <li class="item"><span class="dot"></span><span>Integración del beneficio en campañas temáticas de gastronomía (Día de la hamburguesa, Día de la madre, padre, del niño, etc.).</span></li>
+      </ul>
+    </div>
+
+    <!-- Cuadro tipo Excel con la planificación por meses -->
+    <div class="table-card reveal" style="margin-top:16px">
+      <table class="table">
+        <thead>
+          <tr><th>Mes</th><th>Acción</th><th>Objetivo</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Agosto</td>
+            <td>Lanzamiento en plataforma Bonda + campaña de mailing</td>
+            <td>Anunciar el beneficio y activar primeras redenciones</td>
+          </tr>
+          <tr>
+            <td>Septiembre</td>
+            <td>Publicación en redes sociales Bonda + push notification (Amor y amistad)</td>
+            <td>Mantener visibilidad</td>
+          </tr>
+          <tr>
+            <td>Octubre</td>
+            <td>Activación presencial en 2 empresas top o 1 evento corporativo.</td>
+            <td>Experiencia directa y recordación de marca</td>
+          </tr>
+          <tr>
+            <td>Diciembre</td>
+            <td>Recordatorio por email y plataforma</td>
+            <td>Reactivar interés</td>
+          </tr>
+          <tr>
+            <td>Febrero</td>
+            <td>Campaña especial San Valentín (fechas especiales)</td>
+            <td>Potenciar consumo</td>
+          </tr>
+          <tr>
+            <td>Allways On</td>
+            <td>Van a estar dentro de los 3 primeros lugares en los banners.</td>
+            <td>Generar recordación</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 6. SEGUIMIENTO DE RESULTADOS -->
+<section id="seg" class="sec-soft">
+  <div class="container">
+    <h2 class="reveal">Seguimiento de resultados</h2>
+    <div class="grid cols-3 stagger">
+      <div class="card">
+        <h3>Métricas a evaluar</h3>
+        <ul class="clean">
+          <li class="item"><span class="dot"></span><span>Número total de redenciones.</span></li>
+          <li class="item"><span class="dot"></span><span>Frecuencia de recompra de los usuarios.</span></li>
+          <li class="item"><span class="dot"></span><span>Alcance y engagement en campañas digitales.</span></li>
+          <li class="item"><span class="dot"></span><span>NPS del KAM.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Reporte a la marca (Mensual)</h3>
+        <ul class="clean">
+          <li class="item"><span class="dot"></span><span>Redenciones totales por ciudad.</span></li>
+          <li class="item"><span class="dot"></span><span>Horarios y días de mayor uso.</span></li>
+          <li class="item"><span class="dot"></span><span>Feedback o NPS de usuarios.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Final del piloto</h3>
+        <ul class="clean">
+          <li class="item"><span class="dot"></span><span>Informe consolidado con métricas clave.</span></li>
+          <li class="item"><span class="dot"></span><span>Propuesta de continuidad o ampliación de la alianza.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Animaciones al entrar en vista
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){ entry.target.classList.add('show'); io.unobserve(entry.target); }
+    });
+  }, {threshold: 0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  document.querySelectorAll('.stagger').forEach(group=>{
+    const groupIO = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){ entry.target.classList.add('show'); groupIO.unobserve(entry.target); }
+      });
+    }, {threshold: 0.18});
+    groupIO.observe(group);
+  });
+
+  // Scroll suave
+  document.querySelectorAll('.nav a, .btn, .side-progress a').forEach(a=>{
+    a.addEventListener('click',(e)=>{
+      const href=a.getAttribute('href');
+      if(href && href.startsWith('#')){ e.preventDefault(); document.querySelector(href).scrollIntoView({behavior:'smooth',block:'start'}); }
+    });
+  });
+
+  // Punto activo en barra lateral
+  const sections=[{id:'inicio',dot:'dot-inicio'},{id:'pros',dot:'dot-pros'},{id:'bene',dot:'dot-bene'},{id:'prop',dot:'dot-prop'},{id:'act',dot:'dot-act'},{id:'seg',dot:'dot-seg'}];
+  const dots=Object.fromEntries(sections.map(s=>[s.id,document.getElementById(s.dot)]));
+  const activeIO=new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        Object.values(dots).forEach(d=>d.classList.remove('active'));
+        const sec=sections.find(s=>s.id===entry.target.id);
+        if(sec) dots[sec.id].classList.add('active');
+      }
+    });
+  },{threshold:.6});
+  sections.forEach(s=>{const el=document.getElementById(s.id); if(el) activeIO.observe(el);});
+</script>
+</body>
+</html>
